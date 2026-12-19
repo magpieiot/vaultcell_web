@@ -13,8 +13,15 @@
 <link rel="icon" type="image/png" href="assets/logo.png" />
 <!--
   ============================================================
-  VaultCell Terms of Use  ·  Version 2026-11-19
+  VaultCell Terms of Use  ·  Version 2026-12-19
   ------------------------------------------------------------
+  CHANGE 2026-12-19: removed the passkey-storage claim (passkeys are
+  explicitly disabled in the shipped build — ProvidesPasskeys=false)
+  and replaced the invented "recovery key shown when you create your
+  vault" with the actual recovery path: an encrypted backup file plus
+  its password. Aligned with privacy.html section 9 and the website
+  FAQ. Previous text archived at legal/archive/2026-11-19.terms.html.
+
   These terms SUPPLEMENT the standard Apple Licensed Application
   End User License Agreement (EULA), which applies automatically
   to every app distributed through the App Store. Where these
@@ -204,8 +211,8 @@
   <div class="doc-head">
     <h1>Terms of Use</h1>
     <div class="meta">
-      <span class="tag hl">Version 2026-11-19</span>
-      <span class="tag">Effective November 19, 2026</span>
+      <span class="tag hl">Version 2026-12-19</span>
+      <span class="tag">Effective December 19, 2026</span>
       <span class="tag">VaultCell for iOS, iPadOS, macOS</span>
     </div>
   </div>
@@ -239,22 +246,22 @@
   <p>You must be at least 13 years old to use VaultCell, or at least 16 if you are in the EEA or the United Kingdom, or the minimum age required by law in your country if it is higher. VaultCell is not directed to children and we do not knowingly provide the service to them.</p>
 
   <h2 id="service">3. The service</h2>
-  <p>VaultCell is a password and secret manager. It stores your passwords, passkeys, cards, and notes in an encrypted vault on your device, and — if you enable it — synchronises that vault across your devices using Apple's CloudKit. There is no user account and no registration; the vault belongs to your device and to your own iCloud account.</p>
+  <p>VaultCell is a password and secret manager. It stores your passwords, cards, and notes in an encrypted vault on your device, and — if you enable it — synchronises that vault across your devices using Apple's CloudKit. There is no user account and no registration; the vault belongs to your device and to your own iCloud account. Passkeys are not supported in this version.</p>
   <p>We may add, change, or remove features over time. VaultCell is provided free of charge, so there are no paid subscriptions to refund.</p>
 
   <h2 id="master">4. Master password and recovery — read this</h2>
   <div class="alert">
     <p><b>We cannot recover your vault.</b> VaultCell uses a zero-knowledge architecture. Your master password is never transmitted to us and never stored by us. It exists only in your memory and, while the vault is unlocked, in your device's memory. We hold no copy, no hash we can reverse, and no back door.</p>
   </div>
-  <p>This is what makes the app worth using, and it has one unavoidable consequence: <strong>if you lose your master password and your recovery key, your data is gone permanently.</strong> There is no support process, no identity check, and no override that can get it back. Do not contact us expecting one.</p>
+  <p>This is what makes the app worth using, and it has one unavoidable consequence: <strong>if you lose your master password and your encrypted backup file, your data is gone permanently.</strong> There is no support process, no identity check, and no override that can get it back. Do not contact us expecting one.</p>
   <p>It is your responsibility to:</p>
   <ul>
     <li>choose a strong master password and remember it;</li>
-    <li>write down the recovery key shown when you create your vault and store it somewhere safe and offline;</li>
+    <li>keep your encrypted backup file and its password in a safe, offline place — this is the only way back in if you forget your master password;</li>
     <li>keep your devices and Apple ID secure, since anyone with access to them and to your master password can open your vault;</li>
     <li>maintain your own backups if your data matters to you.</li>
   </ul>
-  <p>We are not responsible for any loss of data arising from a lost, forgotten, or compromised master password, or from a lost recovery key.</p>
+  <p>We are not responsible for any loss of data arising from a lost, forgotten, or compromised master password, or from a lost encrypted backup file.</p>
 
   <h2 id="billing">5. Fees</h2>
   <p><strong>VaultCell is provided free of charge.</strong> Every feature described in section 3 is available to you at no charge, with no subscription, no trial period, and no in-app purchase.</p>
@@ -313,8 +320,8 @@
   <div class="doc-head">
     <h1>使用条款</h1>
     <div class="meta">
-      <span class="tag hl">版本 2026-11-19</span>
-      <span class="tag">生效日期：2026 年 11 月 19 日</span>
+      <span class="tag hl">版本 2026-12-19</span>
+      <span class="tag">生效日期：2026 年 12 月 19 日</span>
       <span class="tag">适用于 iOS、iPadOS、macOS 版 VaultCell</span>
     </div>
   </div>
@@ -348,22 +355,22 @@
   <p>使用 VaultCell 需年满 13 周岁；若你位于欧洲经济区或英国，需年满 16 周岁；若你所在国家或地区法定最低年龄更高，则以该年龄为准。VaultCell 不面向儿童，我们不会在知情情况下向其提供服务。</p>
 
   <h2 id="zh-service">3. 服务内容</h2>
-  <p>VaultCell 是一款密码与机密信息管理器。它将你的密码、通行密钥、卡片和笔记以加密形式存于设备本地的保险库中；若你开启同步，则通过 Apple 的 CloudKit 在你的多台设备间同步。本服务不设用户账号、无需注册，保险库归属于你的设备与你本人的 iCloud 账户。</p>
+  <p>VaultCell 是一款密码与机密信息管理器。它将你的密码、卡片和笔记以加密形式存于设备本地的保险库中；若你开启同步，则通过 Apple 的 CloudKit 在你的多台设备间同步。本服务不设用户账号、无需注册，保险库归属于你的设备与你本人的 iCloud 账户。当前版本不支持通行密钥。</p>
   <p>我们会随时间增加、调整或移除功能。VaultCell 免费提供，因此不存在需要退款的付费订阅。</p>
 
   <h2 id="zh-master">4. 主密码与恢复——请务必阅读</h2>
   <div class="alert">
     <p><b>我们无法帮你恢复保险库。</b>VaultCell 采用零知识架构。你的主密码不会被传输给我们，也不会被我们存储。它只存在于你的记忆中，以及保险库解锁期间设备的内存中。我们不持有任何副本、任何可逆的哈希，也不存在任何后门。</p>
   </div>
-  <p>这正是本应用值得使用的原因，也带来一个无法回避的后果：<strong>如果你同时丢失了主密码和恢复密钥，你的数据将永久消失。</strong>没有任何客服流程、身份验证或人工通道可以找回。请不要抱有期待地联系我们。</p>
+  <p>这正是本应用值得使用的原因，也带来一个无法回避的后果：<strong>如果你同时丢失了主密码和加密备份文件，你的数据将永久消失。</strong>没有任何客服流程、身份验证或人工通道可以找回。请不要抱有期待地联系我们。</p>
   <p>以下事项由你自行负责：</p>
   <ul>
     <li>设置足够强的主密码并牢记；</li>
-    <li>抄写创建保险库时生成的恢复密钥，并存放在安全的离线位置；</li>
+    <li>妥善保管加密备份文件及其密码，并存放在安全的离线位置——忘记主密码时，这是唯一的恢复途径；</li>
     <li>保管好你的设备与 Apple ID——任何同时掌握这两者以及你主密码的人都能打开你的保险库；</li>
     <li>若数据对你重要，请自行做好备份。</li>
   </ul>
-  <p>对于因主密码遗失、遗忘或被泄露，或因恢复密钥丢失导致的任何数据损失，我们不承担责任。</p>
+  <p>对于因主密码遗失、遗忘或被泄露，或因加密备份文件丢失导致的任何数据损失，我们不承担责任。</p>
 
   <h2 id="zh-billing">5. 费用</h2>
   <p><strong>VaultCell 免费提供。</strong>第 3 节所述的全部功能均可免费使用，没有订阅、没有试用期，也没有任何应用内购买。</p>
