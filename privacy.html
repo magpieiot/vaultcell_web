@@ -13,8 +13,13 @@
 <link rel="icon" type="image/png" href="assets/logo.png" />
 <!--
   ============================================================
-  VaultCell Privacy Policy  ·  Version 2026-11-19
+  VaultCell Privacy Policy  ·  Version 2026-12-19
   ------------------------------------------------------------
+  CHANGE 2026-12-19: section 9 no longer says Argon2id. The shipped build
+  derives the key with PBKDF2-HMAC-SHA256 (600,000 iterations, 32-byte
+  random salt) and then HKDF-SHA512 subkeys. Previous text archived at
+  legal/archive/2026-11-19.privacy.html.
+
   ALL PLACEHOLDERS RESOLVED 2026-11-19. This note records the choices made
   so nobody re-introduces them:
 
@@ -24,8 +29,9 @@
        GDPR Art. 3(2) first.
     2. Diagnostics retention: none held by us; Apple keeps its own schedule.
     3. Encryption: AES-256-GCM, key derived from the master password via
-       Argon2id. MUST match the shipped build — update section 9 and this
-       note together if the implementation ever changes.
+       PBKDF2-HMAC-SHA256 (600,000 iterations, 32-byte random salt), then
+       HKDF-SHA512 subkeys. MUST match the shipped build — update section
+       9 and this note together if the implementation ever changes.
     4. Availability: stated generically ("a number of countries and regions").
     5. Canonical domain: vaultcell.app.
 
@@ -272,8 +278,8 @@
   <div class="doc-head">
     <h1>Privacy Policy</h1>
     <div class="meta">
-      <span class="tag hl">Version 2026-11-19</span>
-      <span class="tag">Effective November 19, 2026</span>
+      <span class="tag hl">Version 2026-12-19</span>
+      <span class="tag">Effective December 19, 2026</span>
       <span class="tag">VaultCell for iOS, iPadOS, macOS</span>
     </div>
   </div>
@@ -427,7 +433,7 @@
   <p>VaultCell is a general-purpose productivity tool and is not directed to children. We do not knowingly collect personal data from anyone under 13, or under 16 in the EEA and UK. If you believe a child has provided us with data, contact us and we will delete it.</p>
 
   <h2 id="security">9. Security</h2>
-  <p>Your vault is encrypted on your device using AES-256-GCM, with a key derived from your master password using Argon2id. Encryption and decryption happen locally; keys derived from your master password never leave your device.</p>
+  <p>Your vault is encrypted on your device using AES-256-GCM. The key is derived from your master password with PBKDF2-HMAC-SHA256 (600,000 iterations and a random 32-byte salt), then split into separate subkeys with HKDF-SHA512. Encryption and decryption happen locally; keys derived from your master password never leave your device.</p>
   <p>No system is perfectly secure. The practical risk to your vault sits almost entirely at the endpoints you control: the strength of your master password, whether your devices are compromised, and whether you keep your encrypted backup file and its password safe.</p>
 
   <h2 id="breach">10. Data breaches</h2>
@@ -447,8 +453,8 @@
   <div class="doc-head">
     <h1>隐私政策</h1>
     <div class="meta">
-      <span class="tag hl">版本 2026-11-19</span>
-      <span class="tag">生效日期：2026 年 11 月 19 日</span>
+      <span class="tag hl">版本 2026-12-19</span>
+      <span class="tag">生效日期：2026 年 12 月 19 日</span>
       <span class="tag">适用于 iOS、iPadOS、macOS 版 VaultCell</span>
     </div>
   </div>
@@ -602,7 +608,7 @@
   <p>VaultCell 是通用效率工具，不面向儿童。我们不会在知情情况下收集 13 岁以下（欧洲经济区与英国为 16 岁以下）用户的个人信息。如你认为儿童向我们提供了信息，请联系我们删除。</p>
 
   <h2 id="zh-security">9. 安全措施</h2>
-  <p>你的保险库在设备上使用 AES-256-GCM 加密，密钥由主密码经 Argon2id 派生。加解密均在本地完成，由主密码派生的密钥永不离开你的设备。</p>
+  <p>你的保险库在设备上使用 AES-256-GCM 加密。密钥由主密码经 PBKDF2-HMAC-SHA256 派生（600,000 次迭代、32 字节随机盐），再通过 HKDF-SHA512 派生出各用途子密钥。加解密均在本地完成，由主密码派生的密钥永不离开你的设备。</p>
   <p>没有绝对安全的系统。你的保险库实际风险几乎全部集中在你可控的端点上：主密码强度、设备是否被入侵，以及你是否妥善保管加密备份文件及其密码。</p>
 
   <h2 id="zh-breach">10. 数据泄露</h2>

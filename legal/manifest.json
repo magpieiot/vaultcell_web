@@ -24,15 +24,15 @@
     {
       "id": "privacy",
       "title": "Privacy Policy",
-      "version": "2026-11-19",
-      "effectiveDate": "2026-11-19",
+      "version": "2026-12-19",
+      "effectiveDate": "2026-12-19",
       "languages": ["en", "zh-CN"],
       "primaryLanguage": "en",
       "url": "https://vaultcell.app/privacy.html",
-      "archiveUrl": "https://vaultcell.app/legal/archive/2026-09-18.privacy.html",
-      "sha256": "431ba4f501bba4c61331e58afb6dd9da8dab9b9eac0e4d3492d2ba46e662090c",
+      "archiveUrl": "https://vaultcell.app/legal/archive/2026-11-19.privacy.html",
+      "sha256": "76a4e8f5f936e503079acfb8a92150056448e3d0467a6046699af91e8ffeb87d",
       "requiresReacceptance": false,
-      "note": "Section 9 states the only recovery path: an encrypted backup file plus its password. No recovery key is generated at vault creation. Section 2.8 (website icons) introduces a default network behaviour: outside mainland China the app auto-fetches icons directly from each item's own domain. No data reaches us, but the build that first ships this behaviour should show a one-time in-app notice. Three implementation promises are baked into the text and must hold: (a) cache file names are sha256(domain), never the domain; (b) the Settings toggle stops requests entirely, not just display; (c) mainland China (Storefront countryCode CHN) defaults to OFF, and a nil storefront also defaults to OFF."
+      "note": "2026-12-19: section 9 corrected the key-derivation description from Argon2id to the shipped PBKDF2-HMAC-SHA256 (600,000 iterations, 32-byte random salt) plus HKDF-SHA512 subkeys. Section 9 states the only recovery path: an encrypted backup file plus its password. No recovery key is generated at vault creation. Section 2.8 (website icons) introduces a default network behaviour: outside mainland China the app auto-fetches icons directly from each item's own domain. No data reaches us, but the build that first ships this behaviour should show a one-time in-app notice. Three implementation promises are baked into the text and must hold: (a) cache file names are sha256(domain), never the domain; (b) the Settings toggle stops requests entirely, not just display; (c) mainland China (Storefront countryCode CHN) defaults to OFF, and a nil storefront also defaults to OFF."
     },
     {
       "id": "terms",
