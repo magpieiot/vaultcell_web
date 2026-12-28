@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terms of Use · VaultCell</title>
+<meta name="description" content="Terms of Use for VaultCell, supplementing the Apple Licensed Application End User License Agreement." />
+<meta name="robots" content="index,follow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/icons.css" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<!--
+  ============================================================
+  VaultCell Terms of Use  ·  Version 2026-12-19
+  ------------------------------------------------------------
+  CHANGE 2026-12-19: removed the passkey-storage claim (passkeys are
+  explicitly disabled in the shipped build — ProvidesPasskeys=false)
+  and replaced the invented "recovery key shown when you create your
+  vault" with the actual recovery path: an encrypted backup file plus
+  its password. Aligned with privacy.html section 9 and the website
+  FAQ. Previous text archived at legal/archive/2026-11-19.terms.html.
+
+  These terms SUPPLEMENT the standard Apple Licensed Application
+  End User License Agreement (EULA), which applies automatically
+  to every app distributed through the App Store. Where these
+  terms conflict with the Apple EULA, the Apple EULA prevails to
+  the extent of the conflict.
+
+  PRODUCT MODEL: free, closed source. Section 5 is deliberately
+  NEUTRAL — it states the present fact (free, no subscription, no
+  IAP) and makes NO commitment about future pricing. Do not add
+  promises like "already-free features stay free" back into it:
+  the point is to avoid any expression of commercial intent, so
+  that a non-trader declaration under the EU DSA remains honest.
+  Sections 3, 10 and 12 are neutral for the same reason (no paid
+  subscriptions to refund, no purchase amount in the liability
+  cap, nothing to apply retroactively).
+
+  ALL PLACEHOLDERS RESOLVED 2026-11-19:
+    1. No city and no postal address are published (developer named as
+       WANG GANG only), per the zero-data / non-trader posture.
+    2. No exclusive jurisdiction city: jurisdiction follows applicable
+       law, with the mandatory consumer carve-outs in section 13 intact.
+    3. Canonical domain: vaultcell.app.
+
+  CHANGE 2026-11-19 (2): the app will be distributed in the EEA and
+  the UK. The consumer-protection carve-outs in sections 10 and 13
+  are MANDATORY in those jurisdictions (Rome I Art. 6 and its UK
+  equivalent) — do not soften or remove them. No additional EU/UK
+  clauses are required: the EU 14-day withdrawal right applies only
+  to paid distance contracts, and the EU ODR platform was shut down
+  in July 2025, so do not add a link to it.
+
+  DECISION 2026-11-19 (FINAL): EEA/UK users get FAQ-only support and
+  no email channel, so no personal data of theirs reaches us — see
+  privacy.html section 1. GDPR Art. 27 representatives are therefore
+  NOT appointed and a non-trader DSA declaration is defensible,
+  which is why section 5 and the other commercial wording were
+  neutralised. Re-assess BOTH if you ever add email support, an
+  account, analytics, donations, or any paid feature for those users.
+
+  CHANGE 2026-11-19: email contact consolidated to
+  support@vaultcell.app for users OUTSIDE the EEA/UK; EEA/UK users
+  use the FAQ. Open-source licence sections removed.
+  ============================================================
+-->
+<style>
+  :root{
+    --bg:#f6f9fe; --surface:#ffffff; --surface-2:#f1f6ff;
+    --border:#e3eaf4; --text:#0d1b2e; --muted:#56657c;
+    --brand:#2563eb; --brand-strong:#1d4ed8; --brand-soft:#e8f0ff;
+    --sec:#10b981; --sec-soft:#e6f7f0;
+    --warn:#854f0b; --warn-bg:#faeeda;
+    --r:14px; --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1220; --surface:#111d30; --surface-2:#15233a;
+      --border:#213349; --text:#eaf1fb; --muted:#9fb0c7;
+      --brand:#4d8bff; --brand-strong:#6ea2ff; --brand-soft:#16243d;
+      --sec:#34d399; --sec-soft:#0f2c24;
+      --warn:#f5c57a; --warn-bg:#3a2a12;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.75;
+    -webkit-font-smoothing:antialiased; font-size:15.5px;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
+    padding:11px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+    transition:background .2s ease, transform .18s ease, box-shadow .25s ease}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.32)}
+  .btn-primary:hover{background:var(--brand-strong);text-decoration:none}
+  .btn-primary:active{transform:translateY(1px) scale(.99)}
+
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(14px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;
+    letter-spacing:-.02em;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .logo-mark{width:34px;height:34px;border-radius:23%;object-fit:cover;display:block;
+    box-shadow:0 8px 24px rgba(20,50,100,.08)}
+  .nav-links{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--brand);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  @media (max-width:900px){.nav-links{display:none}}
+  .langs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:999px;padding:3px}
+  .langs button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;
+    font-weight:600;padding:6px 15px;border-radius:999px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--surface);color:var(--brand);
+    box-shadow:0 2px 8px rgba(20,50,100,.10)}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:44px 24px 96px}
+  .doc-head{margin-bottom:32px}
+  .doc-head h1{font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin-bottom:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface);
+    border:1px solid var(--border);padding:5px 12px;border-radius:999px}
+  .tag.hl{color:var(--sec);background:var(--sec-soft);border-color:transparent}
+
+  .toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+    padding:20px 24px;margin-bottom:38px}
+  .toc h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+    color:var(--muted);margin-bottom:12px}
+  .toc ol{list-style:none;counter-reset:t;columns:2;column-gap:28px}
+  .toc li{counter-increment:t;margin-bottom:6px;break-inside:avoid}
+  .toc li::before{content:counter(t) ". ";color:var(--muted);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.toc ol{columns:1}}
+
+  h2{font-size:21px;font-weight:700;letter-spacing:-.015em;margin:44px 0 14px;
+    padding-top:8px;scroll-margin-top:80px}
+  h3{font-size:16.5px;font-weight:700;margin:26px 0 10px}
+  p{margin-bottom:14px}
+  ul{margin:0 0 16px 22px}
+  li{margin-bottom:7px}
+  strong{font-weight:700}
+
+  .note{background:var(--sec-soft);border-left:3px solid var(--sec);border-radius:0 var(--r) var(--r) 0;
+    padding:15px 18px;margin:18px 0}
+  .note p{margin:0;font-size:14.5px}
+  .note b{color:var(--sec)}
+
+  .alert{background:#fcebeb;border-left:3px solid #e24b4a;border-radius:0 var(--r) var(--r) 0;
+    padding:15px 18px;margin:18px 0}
+  .alert p{margin:0;font-size:14.5px}
+  .alert b{color:#a32d2d}
+  @media (prefers-color-scheme: dark){
+    .alert{background:#3a1616;border-left-color:#f09595}
+    .alert b{color:#f7c1c1}
+  }
+
+  .fill{background:var(--warn-bg);color:var(--warn);padding:1px 6px;border-radius:5px;
+    font-weight:700;font-size:14px}
+
+  body[data-lang="en"] .doc[data-lang="zh"]{display:none}
+  body[data-lang="zh"] .doc[data-lang="en"]{display:none}
+
+  footer.site{border-top:1px solid var(--border);background:var(--surface);padding:54px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+  .foot-brand p{font-size:14px;color:var(--muted);max-width:30ch;margin-top:14px}
+  .foot-col h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--muted);margin-bottom:14px}
+  .foot-col a{display:block;font-size:14.5px;color:var(--muted);padding:5px 0;transition:color .2s}
+  .foot-col a:hover{color:var(--brand);text-decoration:none}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;
+    border-top:1px solid var(--border);font-size:13.5px;color:var(--muted);flex-wrap:wrap;gap:12px}
+  .foot-bottom .soc{display:flex;gap:14px}
+  .foot-bottom .soc a{font-size:18px;color:var(--muted)}
+  .foot-bottom .soc a:hover{color:var(--brand)}
+  @media (max-width:640px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-lang="en">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img class="logo-mark" src="assets/logo.png" alt="VaultCell icon" width="34" height="34" />
+      VaultCell
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#security">Security</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">English</button>
+        <button type="button" data-set="zh" aria-pressed="false">简体中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= ENGLISH ================= -->
+<article class="doc" data-lang="en" lang="en">
+  <div class="doc-head">
+    <h1>Terms of Use</h1>
+    <div class="meta">
+      <span class="tag hl">Version 2026-12-19</span>
+      <span class="tag">Effective December 19, 2026</span>
+      <span class="tag">VaultCell for iOS, iPadOS, macOS</span>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#agree">Agreement</a></li>
+      <li><a href="#eligible">Eligibility</a></li>
+      <li><a href="#service">The service</a></li>
+      <li><a href="#master">Master password and recovery</a></li>
+      <li><a href="#billing">Subscriptions and billing</a></li>
+      <li><a href="#use">Acceptable use</a></li>
+      <li><a href="#ip">Intellectual property</a></li>
+      <li><a href="#third">Third-party services</a></li>
+      <li><a href="#warranty">Warranty disclaimer</a></li>
+      <li><a href="#liability">Limitation of liability</a></li>
+      <li><a href="#termination">Termination and availability</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#law">Governing law and disputes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="agree">1. Agreement</h2>
+  <p>These Terms of Use are between you and <strong>WANG GANG</strong>, an individual developer ("we", "us"), and govern your use of the VaultCell app and its website.</p>
+  <p>Because VaultCell is distributed through the Apple App Store, your use of the app is also governed by the <strong>Apple Licensed Application End User License Agreement</strong> (the "Apple EULA"), which you accept when you download the app. These terms supplement the Apple EULA. If any provision here conflicts with the Apple EULA, the Apple EULA prevails to the extent of the conflict.</p>
+  <p>By using VaultCell you confirm that you have read and accepted these terms. If you do not accept them, do not use the app.</p>
+
+  <h2 id="eligible">2. Eligibility</h2>
+  <p>You must be at least 13 years old to use VaultCell, or at least 16 if you are in the EEA or the United Kingdom, or the minimum age required by law in your country if it is higher. VaultCell is not directed to children and we do not knowingly provide the service to them.</p>
+
+  <h2 id="service">3. The service</h2>
+  <p>VaultCell is a password and secret manager. It stores your passwords, cards, and notes in an encrypted vault on your device, and — if you enable it — synchronises that vault across your devices using Apple's CloudKit. There is no user account and no registration; the vault belongs to your device and to your own iCloud account. Passkeys are not supported in this version.</p>
+  <p>We may add, change, or remove features over time. VaultCell is provided free of charge, so there are no paid subscriptions to refund.</p>
+
+  <h2 id="master">4. Master password and recovery — read this</h2>
+  <div class="alert">
+    <p><b>We cannot recover your vault.</b> VaultCell uses a zero-knowledge architecture. Your master password is never transmitted to us and never stored by us. It exists only in your memory and, while the vault is unlocked, in your device's memory. We hold no copy, no hash we can reverse, and no back door.</p>
+  </div>
+  <p>This is what makes the app worth using, and it has one unavoidable consequence: <strong>if you lose your master password and your encrypted backup file, your data is gone permanently.</strong> There is no support process, no identity check, and no override that can get it back. Do not contact us expecting one.</p>
+  <p>It is your responsibility to:</p>
+  <ul>
+    <li>choose a strong master password and remember it;</li>
+    <li>keep your encrypted backup file and its password in a safe, offline place — this is the only way back in if you forget your master password;</li>
+    <li>keep your devices and Apple ID secure, since anyone with access to them and to your master password can open your vault;</li>
+    <li>maintain your own backups if your data matters to you.</li>
+  </ul>
+  <p>We are not responsible for any loss of data arising from a lost, forgotten, or compromised master password, or from a lost encrypted backup file.</p>
+
+  <h2 id="billing">5. Fees</h2>
+  <p><strong>VaultCell is provided free of charge.</strong> Every feature described in section 3 is available to you at no charge, with no subscription, no trial period, and no in-app purchase.</p>
+  <p>The app is supplied as it exists today. This section describes its present terms and does not commit us to any particular pricing, feature set, or availability in the future. We may add, change, or discontinue features; any change will take effect only as stated in the version of these terms published at that time.</p>
+
+  <h2 id="use">6. Acceptable use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>use VaultCell to store or distribute material that is unlawful in your jurisdiction, or that infringes someone else's rights;</li>
+    <li>attack, probe, or gain unauthorised access to someone else's vault, or to any system you do not own;</li>
+    <li>distribute a modified copy in a way that is likely to make people believe it is the official VaultCell — by reusing our name, logo, App Store identity, or branding;</li>
+    <li>use the app in a way that damages, overloads, or impairs any of our systems or Apple's.</li>
+  </ul>
+  <p><strong>Security research.</strong> This is a password manager, so we would much rather hear about a weakness than not. If you find one, please report it privately at <a href="mailto:support@vaultcell.app"><strong>support@vaultcell.app</strong></a> and give us a reasonable window to ship a fix before disclosing publicly. We will not threaten or pursue anyone who reports a vulnerability in good faith.</p>
+  <p>We may suspend or terminate access for anyone who breaches these terms.</p>
+
+  <h2 id="ip">7. Intellectual property</h2>
+  <p><strong>Your content stays yours.</strong> We claim no ownership over anything you store in your vault.</p>
+  <p><strong>The VaultCell name, logo, and design.</strong> VaultCell — including its name, logo, and design — is owned by WANG GANG and protected by copyright, trademark, and other laws. You may refer to VaultCell by name where that is factually accurate, but you may not use our name, logo, or branding in a way that suggests your product or service comes from us or is endorsed by us.</p>
+  <p>These terms grant you a limited, personal, non-exclusive, non-transferable licence to use the app on devices you own or control, subject to the Apple EULA.</p>
+
+  <h2 id="third">8. Third-party services</h2>
+  <p>VaultCell depends on services provided by Apple — the App Store, iCloud, and CloudKit. Your use of those services is governed by Apple's own terms, not these. We are not responsible for outages, data loss, or changes in Apple's services. Where your Apple ID region is mainland China, CloudKit is operated by Guizhou-Cloud Big Data Industrial Development Co., Ltd.</p>
+
+  <h2 id="warranty">9. Warranty disclaimer</h2>
+  <p>VaultCell is provided free of charge, "as is" and "as available". To the maximum extent permitted by law, we disclaim all warranties, express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the app will be uninterrupted, error-free, or free of harmful components.</p>
+  <p>Some jurisdictions do not allow the exclusion of implied warranties, in which case this section applies to you only to the extent permitted.</p>
+
+  <h2 id="liability">10. Limitation of liability</h2>
+  <p>To the maximum extent permitted by law, we will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, revenue, data, or goodwill, arising out of your use of or inability to use VaultCell — including loss of vault data — even if we were advised of the possibility.</p>
+  <p>Where liability cannot be excluded, our total aggregate liability is limited to the minimum amount permitted by applicable law. VaultCell is provided free of charge, so no amount paid by you is part of this calculation.</p>
+  <p>Nothing in these terms limits any liability that cannot be limited under applicable law, including liability for death or personal injury caused by negligence, for fraud, or for breach of your statutory consumer rights. If you are a consumer in the EEA, the United Kingdom, Australia, or New Zealand, you retain the protections of the mandatory consumer law of your country of residence.</p>
+
+  <h2 id="termination">11. Termination and availability</h2>
+  <p>You may stop using VaultCell at any time by deleting the app. If you want the encrypted copy removed from iCloud as well, remove it through your iCloud settings — deleting the app alone does not remove iCloud data.</p>
+  <p>We may discontinue the app or any part of it. If we do, we will give reasonable advance notice where practicable so that you can export your data.</p>
+
+  <h2 id="changes">12. Changes to these terms</h2>
+  <p>We may update these terms. The current version, with its version number and effective date, is always published at this URL. If a change materially reduces your rights, we will notify you in the app. Changes take effect prospectively from the effective date shown above; VaultCell has no paid subscription periods, so there is nothing to apply retroactively.</p>
+
+  <h2 id="law">13. Governing law and disputes</h2>
+  <p>These terms are governed by the laws of the People's Republic of China, excluding its conflict-of-laws rules. Jurisdiction is determined in accordance with applicable law, subject to the following:</p>
+  <ul>
+    <li>if you are a consumer in the EEA, the United Kingdom, Australia, or New Zealand, you may bring proceedings in your country of residence, and you retain the benefit of any mandatory consumer protections that cannot be waived by contract;</li>
+    <li>nothing here deprives you of any right you have under the mandatory consumer or data protection law of your country of residence to bring a claim or complaint before a local court or authority.</li>
+  </ul>
+  <p>We would rather sort things out directly. Before starting any formal proceeding, please contact us and give us 30 days to resolve the matter.</p>
+
+  <h2 id="contact">14. Contact</h2>
+  <p>Questions about these terms: <a href="mailto:support@vaultcell.app"><strong>support@vaultcell.app</strong></a> (outside the EEA/UK). EEA/UK users: see the FAQ in the app and on our website for support and for answers about these terms.</p>
+  <p>Developer: WANG GANG</p>
+</article>
+
+<!-- ================= 简体中文 ================= -->
+<article class="doc" data-lang="zh" lang="zh-CN">
+  <div class="doc-head">
+    <h1>使用条款</h1>
+    <div class="meta">
+      <span class="tag hl">版本 2026-12-19</span>
+      <span class="tag">生效日期：2026 年 12 月 19 日</span>
+      <span class="tag">适用于 iOS、iPadOS、macOS 版 VaultCell</span>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#zh-agree">协议的构成</a></li>
+      <li><a href="#zh-eligible">使用资格</a></li>
+      <li><a href="#zh-service">服务内容</a></li>
+      <li><a href="#zh-master">主密码与恢复——请务必阅读</a></li>
+      <li><a href="#zh-billing">费用</a></li>
+      <li><a href="#zh-use">正当使用</a></li>
+      <li><a href="#zh-ip">知识产权</a></li>
+      <li><a href="#zh-third">第三方服务</a></li>
+      <li><a href="#zh-warranty">免责声明</a></li>
+      <li><a href="#zh-liability">责任限制</a></li>
+      <li><a href="#zh-termination">终止与服务可用性</a></li>
+      <li><a href="#zh-changes">条款更新</a></li>
+      <li><a href="#zh-law">准据法与争议解决</a></li>
+      <li><a href="#zh-contact">联系我们</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="zh-agree">1. 协议的构成</h2>
+  <p>本使用条款由你与<strong>WANG GANG</strong>（个人开发者，下称"我们"）订立，规范你对 VaultCell 应用及其网站的使用。</p>
+  <p>由于 VaultCell 通过 Apple App Store 分发，你对应用的使用同时受<strong>《Apple 许可应用程序的最终用户许可协议》</strong>（下称"Apple EULA"）约束，该协议在你下载应用时即告成立。本条款是对 Apple EULA 的补充。若本条款与 Apple EULA 存在冲突，以 Apple EULA 为准。</p>
+  <p>使用 VaultCell 即视为你已阅读并接受本条款。如不接受，请停止使用。</p>
+
+  <h2 id="zh-eligible">2. 使用资格</h2>
+  <p>使用 VaultCell 需年满 13 周岁；若你位于欧洲经济区或英国，需年满 16 周岁；若你所在国家或地区法定最低年龄更高，则以该年龄为准。VaultCell 不面向儿童，我们不会在知情情况下向其提供服务。</p>
+
+  <h2 id="zh-service">3. 服务内容</h2>
+  <p>VaultCell 是一款密码与机密信息管理器。它将你的密码、卡片和笔记以加密形式存于设备本地的保险库中；若你开启同步，则通过 Apple 的 CloudKit 在你的多台设备间同步。本服务不设用户账号、无需注册，保险库归属于你的设备与你本人的 iCloud 账户。当前版本不支持通行密钥。</p>
+  <p>我们会随时间增加、调整或移除功能。VaultCell 免费提供，因此不存在需要退款的付费订阅。</p>
+
+  <h2 id="zh-master">4. 主密码与恢复——请务必阅读</h2>
+  <div class="alert">
+    <p><b>我们无法帮你恢复保险库。</b>VaultCell 采用零知识架构。你的主密码不会被传输给我们，也不会被我们存储。它只存在于你的记忆中，以及保险库解锁期间设备的内存中。我们不持有任何副本、任何可逆的哈希，也不存在任何后门。</p>
+  </div>
+  <p>这正是本应用值得使用的原因，也带来一个无法回避的后果：<strong>如果你同时丢失了主密码和加密备份文件，你的数据将永久消失。</strong>没有任何客服流程、身份验证或人工通道可以找回。请不要抱有期待地联系我们。</p>
+  <p>以下事项由你自行负责：</p>
+  <ul>
+    <li>设置足够强的主密码并牢记；</li>
+    <li>妥善保管加密备份文件及其密码，并存放在安全的离线位置——忘记主密码时，这是唯一的恢复途径；</li>
+    <li>保管好你的设备与 Apple ID——任何同时掌握这两者以及你主密码的人都能打开你的保险库；</li>
+    <li>若数据对你重要，请自行做好备份。</li>
+  </ul>
+  <p>对于因主密码遗失、遗忘或被泄露，或因加密备份文件丢失导致的任何数据损失，我们不承担责任。</p>
+
+  <h2 id="zh-billing">5. 费用</h2>
+  <p><strong>VaultCell 免费提供。</strong>第 3 节所述的全部功能均可免费使用，没有订阅、没有试用期，也没有任何应用内购买。</p>
+  <p>本应用按其当前形态提供。本节描述的是目前的条款，并不就未来的定价、功能或可用性作出任何承诺。我们可能增加、变更或停止提供某些功能；任何变更仅按届时公布的本条款版本生效。</p>
+
+  <h2 id="zh-use">6. 正当使用</h2>
+  <p>你承诺不会：</p>
+  <ul>
+    <li>使用 VaultCell 存储或传播在你所在司法辖区违法的内容，或侵犯他人权利的内容；</li>
+    <li>攻击、探测或未经授权访问他人的保险库，或任何你不拥有的系统；</li>
+    <li>以可能让人误以为是官方 VaultCell 的方式分发修改版——例如沿用我们的名称、标识、App Store 身份或品牌设计；</li>
+    <li>以可能损害、过载或削弱我们或 Apple 系统的方式使用本应用。</li>
+  </ul>
+  <p><strong>安全研究。</strong>这是一款密码管理器，比起无人告知，我们远更希望得知漏洞。若你发现问题，请先通过 <a href="mailto:support@vaultcell.app"><strong>support@vaultcell.app</strong></a> 私下提交，并给予我们合理的修复窗口，再公开披露。对于善意报告漏洞的人，我们不会追究或威胁。</p>
+  <p>对违反本条款者，我们可暂停或终止其使用。</p>
+
+  <h2 id="zh-ip">7. 知识产权</h2>
+  <p><strong>你的内容归你所有。</strong>对于你存入保险库的任何内容，我们不主张任何权利。</p>
+  <p><strong>VaultCell 的名称、标识与设计。</strong>VaultCell——包括其名称、标识与设计——归 WANG GANG 所有，受著作权、商标及其他法律保护。你可以在陈述属实的前提下提及 VaultCell，但不得以暗示你的产品或服务出自我们、或经我们认可的方式使用我们的名称、标识或品牌设计。</p>
+  <p>本条款仅授予你有限的、个人的、非独占且不可转让的使用许可，可在你拥有或控制的设备上使用本应用，并受 Apple EULA 约束。</p>
+
+  <h2 id="zh-third">8. 第三方服务</h2>
+  <p>VaultCell 依赖 Apple 提供的服务——App Store、iCloud 与 CloudKit。你对这些服务的使用受 Apple 自身条款约束，而非本条款。对于 Apple 服务的中断、数据丢失或变更，我们不承担责任。若你的 Apple ID 地区为中国大陆，CloudKit 由云上贵州大数据产业发展有限公司运营。</p>
+
+  <h2 id="zh-warranty">9. 免责声明</h2>
+  <p>VaultCell 免费提供，按"现状"与"现有可用性"提供。在法律允许的最大范围内，我们不作任何明示或默示担保，包括关于适销性、特定用途适用性及不侵权的默示担保。我们不保证本应用不会中断、没有错误或不含有害成分。</p>
+  <p>部分司法辖区不允许排除默示担保，在此情形下本节仅在该辖区允许范围内对你适用。</p>
+
+  <h2 id="zh-liability">10. 责任限制</h2>
+  <p>在法律允许的最大范围内，对于因你使用或无法使用 VaultCell 而产生的任何间接的、附带的、特殊的、后果性的或惩罚性的损害，或任何利润、收入、数据或商誉损失——包括保险库数据的丢失——我们不承担责任，即使我们已被告知该等可能性。</p>
+  <p>在责任无法排除的情形下，我们的累计赔偿责任上限为适用法律所允许的最低金额。VaultCell 免费提供，因此你支付的任何金额均不计入此项计算。</p>
+  <p>本条款不限制任何适用法律下不可限制的责任，包括因过失导致的死亡或人身伤害的责任、欺诈责任，以及违反你法定消费者权益的责任。若你是欧洲经济区、英国、澳大利亚或新西兰的消费者，你仍享有居住国强制性消费者法律赋予的保护。</p>
+
+  <h2 id="zh-termination">11. 终止与服务可用性</h2>
+  <p>你可随时删除应用以停止使用 VaultCell。若你希望同时删除 iCloud 中的加密副本，请通过 iCloud 设置移除——仅删除应用不会清除 iCloud 数据。</p>
+  <p>我们可能停止提供本应用或其部分功能。若如此，我们将在可行范围内提前合理通知，以便你导出数据。</p>
+
+  <h2 id="zh-changes">12. 条款更新</h2>
+  <p>我们可能更新本条款。当前版本及其版本号、生效日期始终发布于此网址。若变更实质性地削减你的权利，我们将在应用内通知你。变更自上方所示的生效日期起向前生效；VaultCell 不存在付费订阅周期，因此没有可追溯适用的部分。</p>
+
+  <h2 id="zh-law">13. 准据法与争议解决</h2>
+  <p>本条款受中华人民共和国法律管辖，但不适用其冲突法规则。管辖权依适用法律确定，但下列情形除外：</p>
+  <ul>
+    <li>若你是欧洲经济区、英国、澳大利亚或新西兰的消费者，你可在你的居住国提起诉讼，并保留任何不可通过合同放弃的强制性消费者保护；</li>
+    <li>本条款不剥夺你依据居住国强制性消费者或数据保护法律，向当地法院或监管机构提起主张或投诉的权利。</li>
+  </ul>
+  <p>我们更希望直接解决问题。在启动任何正式程序之前，请先联系我们并给予 30 日的处理期。</p>
+
+  <h2 id="zh-contact">14. 联系我们</h2>
+  <p>关于本条款的疑问：<a href="mailto:support@vaultcell.app"><strong>support@vaultcell.app</strong></a>（欧洲经济区与英国以外）。欧洲经济区与英国用户：支持及本条款相关问题的解答，请见应用内及网站上的常见问题（FAQ）。</p>
+  <p>开发者：WANG GANG</p>
+</article>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img class="logo-mark" src="assets/logo.png" alt="VaultCell icon" width="34" height="34" />
+          VaultCell
+        </a>
+        <p>A private vault with portable entries and icons that do not leak your site list.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#showcase">Screenshots</a>
+        <a href="index.html#download">Download</a>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:support@vaultcell.app">support@vaultcell.app</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WANG GANG · VaultCell. All rights reserved.</span>
+      <div class="soc">
+        <a href="mailto:support@vaultcell.app" aria-label="Email"><i class="ph-fill ph-envelope-simple"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var body = document.body,
+        btns = document.querySelectorAll('.langs button');
+    function set(lang){
+      body.setAttribute('data-lang', lang);
+      btns.forEach(function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === lang));
+      });
+      try { localStorage.setItem('vc-lang', lang); } catch(e){}
+      window.scrollTo(0, 0);
+    }
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){ set(b.getAttribute('data-set')); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('vc-lang'); } catch(e){}
+    if (saved === 'en' || saved === 'zh') { set(saved); return; }
+    var sys = (navigator.language || 'en').toLowerCase();
+    set(sys.indexOf('zh') === 0 ? 'zh' : 'en');
+  })();
+</script>
+</body>
+</html>

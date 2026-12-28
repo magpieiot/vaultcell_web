@@ -1,56 +1,53 @@
 {
-  "comment": "VaultCell legal document manifest. Delivery strategy is web-only: the site is the single authoritative source of truth and the app opens these URLs in an in-app browser. The product is free and CLOSED SOURCE (changed from Apache-2.0 on 2026-11-19). Keeping an archived copy of every published version together with its SHA-256 is what lets you prove later what the text actually said on a given date. Update this file every time a document changes.",
+  "comment": "VaultCell public legal documents. Hashes cover the unmodified HTML source files before CDN processing.",
   "delivery": {
     "strategy": "web-only",
     "appBundlesCopies": false,
-    "appEntryPoint": "Settings -> About -> Privacy Policy / Terms of Use",
-    "appPresentation": "SFSafariViewController (in-app), not UIApplication.open, so the user never leaves the app",
-    "whyNotBundled": [
-      "Apple only requires a Privacy Policy URL in App Store Connect; bundling is never checked",
-      "Text changes would otherwise require a new build and review for every correction",
-      "Language negotiation on the web avoids shipping one HTML copy per locale",
-      "One copy means one source of truth; bundled copies drift and then you have two conflicting versions"
-    ]
+    "appEntryPoint": "About → Privacy Policy / Terms of Service",
+    "appPresentation": "System browser"
   },
-  "updated": "2026-12-19",
+  "updated": "2026-12-28",
   "developer": "WANG GANG",
   "availability": {
-    "includedRegionsNote": "Distributed in the EEA and the UK under a zero-personal-data model: no email support channel for EEA/UK users (FAQ only), no account, no telemetry, vault stays in the user's own private iCloud database. GDPR Art.3(2) therefore does not apply and no Art.27 representative is appointed.",
-    "eeaRepresentative": null,
-    "ukRepresentative": null,
-    "note": "RE-ASSESS before launch if you add email support, an account, analytics/crash SDKs, donations, or any paid feature for EEA/UK users: Art.3(2) would then be engaged and an EU + UK Article 27 representative must be appointed first. EEA/UK to China has no adequacy decision; SCCs or the UK IDTA plus a transfer impact assessment would be required for any personal-data transfer."
+    "support": "Email support and privacy requests are available worldwide at support@vaultcell.app.",
+    "faq": "https://vaultcell.app/#faq"
   },
   "documents": [
     {
       "id": "privacy",
       "title": "Privacy Policy",
-      "version": "2026-12-19",
-      "effectiveDate": "2026-12-19",
-      "languages": ["en", "zh-CN"],
+      "version": "2026-12-28",
+      "effectiveDate": "2026-12-28",
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
       "primaryLanguage": "en",
       "url": "https://vaultcell.app/privacy.html",
-      "archiveUrl": "https://vaultcell.app/legal/archive/2026-11-19.privacy.html",
-      "sha256": "76a4e8f5f936e503079acfb8a92150056448e3d0467a6046699af91e8ffeb87d",
+      "archiveUrl": "https://vaultcell.app/legal/archive/2026-12-24.privacy.html",
+      "sha256": "2750be3181c899448082fa72dd55559c683e9348b87e6d2929b39ebc1bde644b",
       "requiresReacceptance": false,
-      "note": "2026-12-19: section 9 corrected the key-derivation description from Argon2id to the shipped PBKDF2-HMAC-SHA256 (600,000 iterations, 32-byte random salt) plus HKDF-SHA512 subkeys. Section 9 states the only recovery path: an encrypted backup file plus its password. No recovery key is generated at vault creation. Section 2.8 (website icons) introduces a default network behaviour: outside mainland China the app auto-fetches icons directly from each item's own domain. No data reaches us, but the build that first ships this behaviour should show a one-time in-app notice. Three implementation promises are baked into the text and must hold: (a) cache file names are sha256(domain), never the domain; (b) the Settings toggle stops requests entirely, not just display; (c) mainland China (Storefront countryCode CHN) defaults to OFF, and a nil storefront also defaults to OFF."
+      "note": "Clarifies sync scope, encrypted attachments, Trash, cloud deletion, backups and exports."
     },
     {
       "id": "terms",
       "title": "Terms of Use",
-      "version": "2026-12-19",
-      "effectiveDate": "2026-12-19",
-      "languages": ["en", "zh-CN"],
+      "version": "2026-12-28",
+      "effectiveDate": "2026-12-28",
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
       "primaryLanguage": "en",
       "url": "https://vaultcell.app/terms.html",
-      "archiveUrl": "https://vaultcell.app/legal/archive/2026-11-19.terms.html",
-      "sha256": "2f252749b0f3838d1debfaafe464b6a36e6ade5a573dadef7710c68bc0104bae",
+      "archiveUrl": "https://vaultcell.app/legal/archive/2026-12-24.terms.html",
+      "sha256": "d883b1073fd7c7b979a91a7d19ee1e185f7d3ad7b3526bd5be6a1e45b50c28ea",
       "requiresReacceptance": false,
-      "note": "2026-12-19: removed the passkey-storage claim (passkeys are explicitly disabled in the shipped build, ProvidesPasskeys=false) and replaced the invented 'recovery key shown at vault creation' with the actual recovery path (encrypted backup file plus its password), aligning with privacy.html section 9 and the website FAQ. Previous version archived at legal/archive/2026-11-19.terms.html."
+      "note": "Clarifies optional sync and the distinction between local and cloud deletion."
     }
   ],
   "license": {
     "code": "proprietary",
-    "model": "free of charge, closed source",
-    "note": "VaultCell is free but NOT open source. All Apache-2.0 references were removed on 2026-11-19; the repository LICENSE file should be deleted. The VaultCell name, logo and design are owned by WANG GANG and are not licensed."
+    "model": "free of charge, closed source"
   }
 }

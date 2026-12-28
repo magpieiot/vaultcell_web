@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy · VaultCell</title>
+<meta name="description" content="How VaultCell handles your data: local-first encrypted storage, optional iCloud sync, and Apple diagnostics." />
+<meta name="robots" content="index,follow" />
+<link rel="stylesheet" href="assets/icons.css" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+
+<style>
+  @font-face{font-family:'Outfit';src:url('assets/fonts/outfit-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+  :root{
+    --bg:#f6f9fe; --surface:#ffffff; --surface-2:#f1f6ff;
+    --border:#e3eaf4; --text:#0d1b2e; --muted:#56657c;
+    --brand:#2563eb; --brand-strong:#1d4ed8; --brand-soft:#e8f0ff;
+    --sec:#10b981; --sec-soft:#e6f7f0;
+    --warn:#854f0b; --warn-bg:#faeeda;
+    --r:14px; --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1220; --surface:#111d30; --surface-2:#15233a;
+      --border:#213349; --text:#eaf1fb; --muted:#9fb0c7;
+      --brand:#4d8bff; --brand-strong:#6ea2ff; --brand-soft:#16243d;
+      --sec:#34d399; --sec-soft:#0f2c24;
+      --warn:#f5c57a; --warn-bg:#3a2a12;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.75;
+    -webkit-font-smoothing:antialiased; font-size:15.5px;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
+    padding:11px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+    transition:background .2s ease, transform .18s ease, box-shadow .25s ease}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.32)}
+  .btn-primary:hover{background:var(--brand-strong);text-decoration:none}
+  .btn-primary:active{transform:translateY(1px) scale(.99)}
+
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(14px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;
+    letter-spacing:-.02em;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .logo-mark{width:34px;height:34px;border-radius:23%;object-fit:cover;display:block;
+    box-shadow:0 8px 24px rgba(20,50,100,.08)}
+  .nav-links{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--brand);text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  @media (max-width:900px){.nav-links{display:none}}
+  .langs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:999px;padding:3px}
+  .langs button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;
+    font-weight:600;padding:6px 15px;border-radius:999px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--surface);color:var(--brand);
+    box-shadow:0 2px 8px rgba(20,50,100,.10)}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:44px 24px 96px}
+  .doc-head{margin-bottom:32px}
+  .doc-head h1{font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin-bottom:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface);
+    border:1px solid var(--border);padding:5px 12px;border-radius:999px}
+  .tag.hl{color:var(--sec);background:var(--sec-soft);border-color:transparent}
+
+  .toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+    padding:20px 24px;margin-bottom:38px}
+  .toc h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+    color:var(--muted);margin-bottom:12px}
+  .toc ol{list-style:none;counter-reset:t;columns:2;column-gap:28px}
+  .toc li{counter-increment:t;margin-bottom:6px;break-inside:avoid}
+  .toc li::before{content:counter(t) ". ";color:var(--muted);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.toc ol{columns:1}}
+
+  h2{font-size:21px;font-weight:700;letter-spacing:-.015em;margin:44px 0 14px;
+    padding-top:8px;scroll-margin-top:80px}
+  h3{font-size:16.5px;font-weight:700;margin:26px 0 10px}
+  p{margin-bottom:14px;color:var(--text)}
+  ul{margin:0 0 16px 22px}
+  li{margin-bottom:7px}
+  strong{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px;
+    border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+  th{text-align:left;background:var(--surface-2);font-weight:700;font-size:13.5px;padding:11px 14px}
+  td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top}
+  @media (max-width:640px){
+    table,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{border-top:1px solid var(--border)}
+    td{border:0}
+    td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;
+      color:var(--muted);margin-bottom:3px}
+  }
+
+  .note{background:var(--sec-soft);border-left:3px solid var(--sec);border-radius:0 var(--r) var(--r) 0;
+    padding:15px 18px;margin:18px 0}
+  .note p{margin:0;font-size:14.5px}
+  .note b{color:var(--sec)}
+
+  .fill{background:var(--warn-bg);color:var(--warn);padding:1px 6px;border-radius:5px;
+    font-weight:700;font-size:14px}
+
+  body[data-lang="en"] .doc[data-lang="zh"]{display:none}
+  body[data-lang="zh"] .doc[data-lang="en"]{display:none}
+
+  footer.site{border-top:1px solid var(--border);background:var(--surface);padding:54px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+  .foot-brand p{font-size:14px;color:var(--muted);max-width:30ch;margin-top:14px}
+  .foot-col h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--muted);margin-bottom:14px}
+  .foot-col a{display:block;font-size:14.5px;color:var(--muted);padding:5px 0;transition:color .2s}
+  .foot-col a:hover{color:var(--brand);text-decoration:none}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;
+    border-top:1px solid var(--border);font-size:13.5px;color:var(--muted);flex-wrap:wrap;gap:12px}
+  .foot-bottom .soc{display:flex;gap:14px}
+  .foot-bottom .soc a{font-size:18px;color:var(--muted)}
+  .foot-bottom .soc a:hover{color:var(--brand)}
+  @media (max-width:640px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-lang="en">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img class="logo-mark" src="assets/logo.png" alt="VaultCell icon" width="34" height="34" />
+      VaultCell
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#security">Security</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">English</button>
+        <button type="button" data-set="zh" aria-pressed="false">简体中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= ENGLISH ================= -->
+<article class="doc" data-lang="en" lang="en">
+  <div class="doc-head">
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <span class="tag hl">Version 2026-12-24</span>
+      <span class="tag">Effective December 24, 2026</span>
+      <span class="tag">VaultCell for iOS and iPadOS</span>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#who">Who we are</a></li>
+      <li><a href="#collect">What we collect</a></li>
+      <li><a href="#never">What we never collect</a></li>
+      <li><a href="#legal">Legal bases for processing</a></li>
+      <li><a href="#retention">How long we keep data</a></li>
+      <li><a href="#transfers">International transfers</a></li>
+      <li><a href="#rights">Your rights</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#breach">Data breaches</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact and complaints</a></li>
+    </ol>
+  </nav>
+
+  <p>VaultCell stores your vault on your device. You can use it without a VaultCell account. This policy explains what stays on your device, what you can send to other services and what we receive if you contact us.</p>
+
+  <h2 id="who">1. Who we are</h2>
+  <p><strong>WANG GANG</strong>, an individual developer based in mainland China, operates VaultCell and is responsible for the personal information processed to provide support and operate this website.</p>
+
+  <p>For support or privacy requests anywhere in the world, email <a href="mailto:support@vaultcell.app">support@vaultcell.app</a>.</p>
+
+  <h2 id="collect">2. What we collect</h2>
+
+  <h3>2.1 Vault content</h3>
+  <p><strong>Encrypted fields.</strong> VaultCell uses AES-256-GCM on your device for passwords, PINs, card numbers, card security codes, authenticator secrets, secure note titles and text, and note images and thumbnails.</p>
+  <p><strong>Local metadata.</strong> The local database uses iOS Data Protection. Some fields, including site names and URLs, usernames, linked email addresses and phone numbers, tags and cardholder names, are stored there without separate field encryption. The app uses them for search, matching and account checks. When you enable AutoFill, VaultCell registers service identifiers, usernames and record IDs with the system for suggestions. The app and extension share access to the local database. When you fill a login, iOS provides the selected credential to the destination.</p>
+
+  <h3>2.2 iCloud and CloudKit</h3>
+  <p><strong>iCloud sync is optional and off by default.</strong> When enabled, VaultCell encrypts record contents and note attachments on your device before sending them to your private Apple CloudKit database. We cannot browse that database or reset your master password.</p>
+  <p>CloudKit also stores sync metadata outside the encrypted payload, including vault and item IDs, item type, revisions, device identifiers used for sync, deletion markers and sizes. To unlock on another device, VaultCell syncs a random salt, key derivation settings and an encrypted copy of the data key. Your master password and the unwrapped key are never uploaded by VaultCell.</p>
+  <div class="note">
+  <p>Apple manages iCloud storage and processing under the terms for your Apple Account region. For mainland China, see Apple’s <a href="https://support.apple.com/en-us/111754">iCloud service information</a>.</p>
+  </div>
+
+  <h3>2.3 Diagnostics, crash reports, and device information</h3>
+  <p>Apple may make crash reports, performance information and usage statistics available through Xcode or App Store Connect. These may include the device model, operating system and app versions, and technical details about an error. We use them to investigate failures and improve compatibility.</p>
+
+  <p>Apple controls its reporting tools and sharing settings. You can review your choices under Settings → Privacy &amp; Security → Analytics &amp; Improvements. VaultCell has no third-party analytics or crash reporting SDK and runs no telemetry server.</p>
+
+  <h3>2.4 Payments</h3>
+  <p>VaultCell is free. There are no subscriptions or in-app purchases. Payment cards you save are vault entries.</p>
+
+  <h3>2.5 Support communications</h3>
+  <p><strong>Email is optional in every region, including the EEA and UK.</strong> We receive your email address, message, any attachments you include and technical details you choose to provide. We use them to answer you, investigate the issue and handle privacy requests. Our email service providers process the correspondence to deliver and store it. We do not add you to marketing lists.</p>
+  <p><strong>Never email passwords, one-time codes, recovery codes, QR codes, backups or exports.</strong> Use fictional examples and remove personal details from screenshots. Opening the email link opens your mail app. You decide whether to send the message.</p>
+
+  <h3>2.6 Website</h3>
+  <p>When you visit vaultcell.app, our hosting and delivery providers may process your IP address, requested page, browser details and request time to serve and secure the site. Your browser stores your language preference locally. Clear site data to remove it. These pages load fonts locally and do not use advertising cookies or third-party analytics.</p>
+
+  <h3>2.7 Website icons</h3>
+  <p>VaultCell shows a small icon beside each item so you can find things quickly. Where that icon comes from matters, so here is exactly what happens.</p>
+  <ul>
+    <li><strong>Built in, and offline.</strong> Icons for the most common websites and apps ship inside VaultCell. For those items the icon is drawn from the app itself, and no network request of any kind is made.</li>
+    <li><strong>A generated fallback, shown immediately.</strong> If we do not ship an icon for a site, VaultCell first draws one locally — a letter tile in a colour derived from the domain — so an item is never left blank while anything else is pending.</li>
+  <li><strong>Remote icons.</strong> If enabled, the app can request an icon directly over HTTPS from the saved website, a related host such as its www address, or a custom icon URL saved with the entry. The App Store region sets the initial preference. It is off for mainland China or an unknown region and on elsewhere. On first use, choose whether to allow remote icons before requests begin. You can change this in Tools → Website Icons.</li>
+  </ul>
+  <p>The icon host can see your IP address and the requested URL. Network or DNS providers may learn which domains you contact. Requests go directly to the host. VaultCell does not run a proxy for them. Avoid putting secrets in custom icon URLs.</p>
+  <p>Turning off Website Icons stops new requests. Previously fetched icons can remain on the device under hashed filenames. Choose Clear Icon Cache to remove them.</p>
+  <h3>2.8 Backups, exports and credential exchange</h3>
+  <p>Encrypted .vgbackup files require a separate backup password. CSV and JSON exports are unencrypted. Your chosen storage or sharing service can access unencrypted files. On iOS and iPadOS 26 or later, Apple Credential Exchange can transfer selected usernames and passwords to or from compatible apps. This version does not exchange passkeys, one-time codes or payment cards. The destination handles received data under its own policy.</p>
+
+  <h2 id="never">3. What we never collect</h2>
+  <ul>
+  <li>No name, phone number or email address is required to create a vault.</li>
+  <li>The app does not send us your master password, encryption keys or vault entries.</li>
+    <li>No advertising SDKs. No IDFA. No cross-app or cross-site tracking. No data brokers. We do not sell or share personal information as those terms are defined under the California Consumer Privacy Act as amended.</li>
+  <li>VaultCell does not send us your contacts, photo library, location history or browsing history. Images you add to notes are handled as vault content.</li>
+
+  </ul>
+
+  <h2 id="legal">4. Legal bases for processing</h2>
+  <p>Where the EU or UK GDPR applies, we rely on our legitimate interests in answering voluntary support requests, investigating faults and keeping the website secure. You may object to this processing. We process privacy requests to meet applicable legal obligations. Where reporting depends on your consent, you can change your sharing settings at any time without affecting earlier lawful processing.</p>
+
+  <h2 id="retention">5. How long we keep data</h2>
+  <ul>
+  <li><strong>Vault and files.</strong> Items in Trash remain until permanent deletion or expiry. Synced deletions depend on successful sync. Turning sync off or uninstalling the app does not erase the cloud copy. Use the cloud data controls to remove it. Backups and exports remain wherever you saved them until you delete them. Device Keychain items may survive an uninstall.</li>
+    <li><strong>Crash and diagnostic data:</strong> held by Apple in App Store Connect and Xcode under Apple's own retention schedule. We hold no separate copy and set no retention period of our own.</li>
+  <li><strong>Support email.</strong> In every region we keep correspondence for up to 24 months after a request is closed. You may request earlier deletion using the address in section 12.</li>
+  <li><strong>Website.</strong> The language setting remains until you clear site data. Service providers may keep technical logs for operation, troubleshooting and security under their retention policies.</li>
+    <li><strong>Fetched icons:</strong> cached on your device until you clear the icon cache or delete the app.</li>
+  </ul>
+
+  <h2 id="transfers">6. International transfers</h2>
+  <p><strong>Support and website access.</strong> The developer may read and respond to your message in mainland China. Email, hosting and content delivery providers may process messages or technical request data in other countries. Local data protection rules may differ from those in your country. Contact us for details about recipients, processing locations and any applicable transfer safeguards, including how to obtain a copy.</p>
+
+  <p>Where applicable, we will provide information about the recipient country and its data protection rules on request, including for users in Japan and Korea. We will seek separate consent where applicable law requires it, including for transfers of personal information from mainland China.</p>
+
+  <p>Apple handles iCloud and diagnostic information under its own terms. Icon requests go to the host serving the icon, which may be abroad. Storage and sharing destinations that you select have their own privacy practices.</p>
+
+  <h2 id="rights">7. Your rights</h2>
+  <p>Depending on where you live, you may have the right to access, correct, delete, restrict, or port your personal data, to object to processing, to withdraw consent, and to lodge a complaint with a supervisory authority.</p>
+  <p>To ask about support correspondence or other information we process, email us using section 12. For vault entries, use the app’s own viewing, export and deletion tools. We cannot open your private vault or erase it remotely. Contact Apple for questions about your Apple Account.</p>
+  <ul>
+  <li><strong>EEA and UK.</strong> You can contact us directly. You may also complain to your local data protection authority in the EEA or the UK Information Commissioner’s Office.</li>
+    <li><strong>California:</strong> you may request to know, delete, or correct your personal information, and to opt out of sale or sharing. We do not sell or share personal information, and we do not discriminate against anyone who exercises these rights.</li>
+    <li><strong>Mainland China:</strong> you may exercise your rights under the Personal Information Protection Law by writing to us; we will respond within the statutory period.</li>
+    <li><strong>Japan, Korea, Australia, New Zealand, Singapore, Hong Kong SAR, Macao SAR, and elsewhere:</strong> write to us and we will honour the comparable rights available to you under local law.</li>
+  </ul>
+  <p>We may need to verify your identity before acting. We do not charge a fee unless a request is manifestly unfounded or excessive.</p>
+
+  <h2 id="children">8. Children</h2>
+  <p>VaultCell is a general-purpose productivity tool and is not directed to children. We do not knowingly collect personal data from anyone under 13, or under 16 in the EEA and UK. If you believe a child has provided us with data, contact us and we will delete it.</p>
+
+  <h2 id="security">9. Security</h2>
+  <p>VaultCell derives key material on your device using PBKDF2-HMAC-SHA256 with 600,000 iterations and a random 32-byte salt, then derives subkeys with HKDF-SHA512. A key derived from the master password protects the data key. See sections 2.1 and 2.2 for the scope of field encryption and sync.</p>
+  <p>Quick unlock and AutoFill use a device-only copy of the data key in Keychain protected by system authentication. iOS may accept biometrics or the device passcode. If that copy is unavailable, unlock VaultCell with your master password. We cannot recover it. Keep an encrypted backup and its separate password in safe places.</p>
+
+  <h2 id="breach">10. Data breaches</h2>
+  <p>If a breach affects your personal data, we will notify the relevant supervisory authority within 72 hours where the GDPR requires it, and notify you where a breach is likely to result in a high risk to your rights, or where local law — including the PRC Personal Information Protection Law, the Privacy Act 2020 (New Zealand), and the Notifiable Data Breaches scheme (Australia) — requires notification.</p>
+
+  <h2 id="changes">11. Changes to this policy</h2>
+  <p>When we change this policy we will publish the new version at this URL with a new version number and effective date. If a change materially affects how we handle your data, we will also tell you inside the app.</p>
+
+  <h2 id="contact">12. Contact and complaints</h2>
+  <p>For support, privacy questions and requests in all regions, email <a href="mailto:support@vaultcell.app">support@vaultcell.app</a>. You can also read the <a href="index.html#faq">FAQ</a> without sending email.</p>
+
+  <p>We aim to respond within 30 days. If you are unsatisfied, you may complain to your local data protection authority or consumer protection body.</p>
+</article>
+
+<!-- ================= 简体中文 ================= -->
+<article class="doc" data-lang="zh" lang="zh-CN">
+  <div class="doc-head">
+    <h1>隐私政策</h1>
+    <div class="meta">
+      <span class="tag hl">版本 2026-12-24</span>
+      <span class="tag">生效日期：2026 年 12 月 24 日</span>
+      <span class="tag">适用于 iOS、iPadOS 版 VaultCell</span>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#zh-who">我们是谁</a></li>
+      <li><a href="#zh-collect">我们收集哪些信息</a></li>
+      <li><a href="#zh-never">我们绝不收集哪些信息</a></li>
+      <li><a href="#zh-legal">处理的法律依据</a></li>
+      <li><a href="#zh-retention">信息保存期限</a></li>
+      <li><a href="#zh-transfers">跨境传输</a></li>
+      <li><a href="#zh-rights">你的权利</a></li>
+      <li><a href="#zh-children">未成年人</a></li>
+      <li><a href="#zh-security">安全措施</a></li>
+      <li><a href="#zh-breach">数据泄露</a></li>
+      <li><a href="#zh-changes">政策更新</a></li>
+      <li><a href="#zh-contact">联系我们与投诉渠道</a></li>
+    </ol>
+  </nav>
+
+  <p>VaultCell 在设备上保存密码库，无需注册 VaultCell 账号。本政策说明哪些数据保存在本机、你可以向其他服务发送哪些内容，以及你联系我们时我们会收到什么。</p>
+
+  <h2 id="zh-who">1. 我们是谁</h2>
+  <p>VaultCell 由位于中国大陆的个人开发者 <strong>WANG GANG</strong> 运营。开发者负责处理提供用户支持和运营本网站所需的个人信息。</p>
+
+  <p>全球用户均可通过 <a href="mailto:support@vaultcell.app">support@vaultcell.app</a> 寻求支持或提出隐私请求。</p>
+
+  <h2 id="zh-collect">2. 我们收集哪些信息</h2>
+
+  <h3>2.1 保险库内容</h3>
+  <p><strong>单独加密的字段。</strong>VaultCell 在设备上用 AES-256-GCM 加密密码、PIN 码、银行卡号、安全码、动态验证码密钥、安全笔记标题与正文、图片和缩略图。</p>
+  <p><strong>本地元数据。</strong>本地数据库受 iOS 数据保护机制保护。网站名称和网址、用户名、关联邮箱和手机号、标签及持卡人姓名等字段没有单独加密，用于搜索、匹配和账号检查。启用自动填充后，VaultCell 会向系统登记服务标识、用户名和记录 ID 以提供建议。主应用和扩展共享本地数据库。执行填充时，iOS 将所选凭据交给目标网站或应用。</p>
+
+  <h3>2.2 iCloud 与 CloudKit</h3>
+  <p><strong>iCloud 同步可选，默认关闭。</strong>开启后，VaultCell 在设备上加密记录内容和笔记附件，再发送到你的 Apple CloudKit 私有数据库。我们无法浏览该数据库，也无法重置你的主密码。</p>
+  <p>CloudKit 还会在加密载荷之外保存同步元数据，包括密码库和条目 ID、条目类型、版本号、同步用设备标识、删除标记及大小。为便于在其他设备解锁，VaultCell 还会同步随机盐值、密钥派生参数和加密后的数据密钥。VaultCell 不会上传主密码或未加密的数据密钥。</p>
+  <div class="note">
+  <p>Apple 按照你的 Apple 账户所在地区的条款管理 iCloud 存储和处理。中国大陆用户可参阅 Apple 的 <a href="https://support.apple.com/zh-cn/111754">iCloud 服务说明</a>。</p>
+  </div>
+
+  <h3>2.3 诊断数据、崩溃日志与设备信息</h3>
+  <p>Apple 可能通过 Xcode 或 App Store Connect 向我们提供崩溃报告、性能信息和使用统计。这些资料可能包括设备型号、操作系统及应用版本、错误技术详情等。我们用这些信息排查故障和改善兼容性。</p>
+
+  <p>Apple 管理这些报告工具及共享设置。你可以在系统“设置 → 隐私与安全性 → 分析与改进”中查看选项。VaultCell 未集成第三方分析或崩溃上报 SDK，也不运营遥测服务器。</p>
+
+  <h3>2.4 付费</h3>
+  <p>VaultCell 免费提供，没有订阅或应用内购买。你自行保存的银行卡属于密码库条目。</p>
+
+  <h3>2.5 支持与沟通</h3>
+  <p><strong>所有地区（包括欧洲经济区和英国）均可自愿使用邮件支持。</strong>我们会收到你的邮箱地址、邮件正文、随附文件和你主动提供的技术信息，用于回复、排查问题和处理隐私请求。邮件服务提供商负责传递和存储通信内容。我们不会将你加入营销名单。</p>
+  <p><strong>请勿发送密码、动态验证码、恢复码、二维码、备份文件或导出文件。</strong>请使用虚构示例，先遮盖截图中的个人信息。点按邮箱链接只会打开邮件应用，由你决定是否发送。</p>
+
+  <h3>2.6 网站</h3>
+  <p>访问 vaultcell.app 时，网站托管和内容分发服务商可能处理 IP 地址、访问页面、浏览器信息和请求时间，用于提供页面和保障网站安全。语言偏好保存在浏览器本地，可通过清除网站数据移除。这些页面使用本站字体，不使用广告 Cookie 或第三方统计工具。</p>
+
+  <h3>2.7 网站图标</h3>
+  <p>VaultCell 会在每个条目旁显示一个小图标，方便你快速定位。图标从何而来至关重要，因此我们在本节完整说明。</p>
+  <ul>
+    <li><strong>内置且离线。</strong>常见网站与应用的图标随 VaultCell 一同打包。对这类条目，图标直接取自应用内部，不产生任何网络请求。</li>
+    <li><strong>本地生成兜底，立即显示。</strong>若我们未内置某站点的图标，VaultCell 会先在本地生成一张字母图块，配色由域名派生——因此条目在任何等待期间都不会出现空白。</li>
+  <li><strong>联网获取图标。</strong>开启后，应用可通过 HTTPS 直接向所存网站、相关主机（例如 www 地址）或条目指定的自定义图标网址请求图标。初始设置根据 App Store 地区确定，中国大陆或地区未知时默认关闭，其他地区默认开启。首次启用时，你可以在发起图标请求前选择是否允许联网。之后可在“工具 → 网站图标”中更改。</li>
+  </ul>
+  <p>图标服务器可以看到你的 IP 地址和请求的网址，网络或 DNS 服务商可能获知你访问的域名。设备直接请求图标服务器，VaultCell 不提供图标代理。请勿在自定义图标网址中填写秘密信息。</p>
+  <p>关闭网站图标会停止发起新的请求。先前获取的图标可能仍以哈希文件名缓存在设备上，可用“清除图标缓存”移除。</p>
+  <h3>2.8 备份、导出与凭据交换</h3>
+  <p>加密的 .vgbackup 备份使用独立的备份密码。CSV 和 JSON 导出文件为明文，你选择的存储或分享服务可以读取其中的内容。在 iOS 和 iPadOS 26 及以上系统中，Apple 凭据交换可在兼容应用之间双向传输选定的用户名和密码。此版本不交换通行密钥、动态验证码或银行卡。接收方按其自身政策处理收到的数据。</p>
+
+  <h2 id="zh-never">3. 我们绝不收集哪些信息</h2>
+  <ul>
+  <li>创建密码库无需提供姓名、手机号或邮箱。</li>
+  <li>应用不会向我们发送你的主密码、加密密钥或密码库条目。</li>
+    <li>不接入广告 SDK，不获取 IDFA，不做跨应用或跨网站追踪，不向数据中介提供数据。我们不"出售"或"共享"《加州消费者隐私法》及其修正案所定义的个人信息。</li>
+  <li>VaultCell 不会向我们发送通讯录、照片图库、位置记录或浏览历史。你添加到笔记的图片作为密码库内容处理。</li>
+
+  </ul>
+
+  <h2 id="zh-legal">4. 处理的法律依据</h2>
+  <p>在欧盟或英国 GDPR 适用时，我们基于回复自愿提交的支持请求、排查故障和维护网站安全的正当利益处理相关信息。你可以提出反对。我们为履行适用的法律义务处理隐私请求。对于依赖你同意的报告共享，你可随时更改共享设置，这不会影响此前已合法进行的处理。</p>
+
+  <h2 id="zh-retention">5. 信息保存期限</h2>
+  <ul>
+  <li><strong>密码库和文件。</strong>回收站中的条目保留至永久删除或到期。删除操作需要同步成功才能传到其他设备。关闭同步或卸载应用不会清除云端副本，可通过云端数据管理功能清除。备份与导出文件保留在你选择的位置，直至你自行删除。卸载后设备钥匙串中仍可能留有记录。</li>
+    <li><strong>崩溃与诊断数据：</strong>由 Apple 保存在 App Store Connect 与 Xcode 中，遵循 Apple 自身的保留策略。我们不留存任何副本，也不自行设定保留期限。</li>
+  <li><strong>支持邮件。</strong>所有地区的支持通信均在请求处理结束后最多保留 24 个月。你可通过第 12 节的邮箱请求提前删除。</li>
+  <li><strong>网站。</strong>语言设置保留至你清除网站数据。服务商可能按照其保留政策保存运营、排错和安全所需的技术日志。</li>
+    <li><strong>已获取的图标：</strong>缓存在你的设备上，直至你清除图标缓存或删除应用。</li>
+  </ul>
+
+  <h2 id="zh-transfers">6. 跨境传输</h2>
+  <p><strong>支持与网站访问。</strong>开发者可能在中国大陆查阅并回复你的邮件。邮件、托管及内容分发服务商可能在其他国家或地区处理通信内容或技术请求信息。当地数据保护规则可能与你所在地不同。你可联系我们了解接收方、处理地点、适用的跨境保障措施以及获取相关副本的方法。</p>
+
+  <p>在适用情况下，包括日本和韩国用户在内，你可以索取有关接收方所在国家或地区及其数据保护规则的信息。涉及中国大陆个人信息出境等情形时，如适用法律有要求，我们将另行征求同意。</p>
+
+  <p>Apple 依其条款处理 iCloud 与诊断信息。图标请求发往提供图标的服务器，该服务器可能位于境外。你选择的存储和分享服务按各自的隐私政策处理数据。</p>
+
+  <h2 id="zh-rights">7. 你的权利</h2>
+  <p>根据你所在地法律，你可能享有查阅、更正、删除、限制处理、可携带、反对处理的权利，撤回同意的权利，以及向监管机构投诉的权利。</p>
+  <p>如需查阅支持通信或我们处理的其他信息，请使用第 12 节的邮箱。请在应用内查看、导出或删除密码库条目。我们无法打开你的私人密码库或远程清除其内容。涉及 Apple 账户的问题请联系 Apple。</p>
+  <ul>
+  <li><strong>欧洲经济区和英国。</strong>你可直接联系我们，也可向欧洲经济区所在地的数据保护机构或英国信息专员办公室投诉。</li>
+    <li><strong>美国加州：</strong>你可要求知悉、删除或更正个人信息，并选择退出出售或共享。我们不出售也不共享个人信息，且不会因你行使上述权利而歧视你。</li>
+    <li><strong>中国大陆：</strong>你可通过书面方式依据《个人信息保护法》行使权利，我们将在法定期限内答复。</li>
+    <li><strong>日本、韩国、澳大利亚、新西兰、新加坡、中国香港特别行政区、中国澳门特别行政区及其他地区：</strong>可联系我们，我们将依当地法律保障你可享有的同等权利。</li>
+  </ul>
+  <p>在响应请求前，我们可能需要核验你的身份。除请求明显无理由或过度之外，我们不会收取费用。</p>
+
+  <h2 id="zh-children">8. 未成年人</h2>
+  <p>VaultCell 是通用效率工具，不面向儿童。我们不会在知情情况下收集 13 岁以下（欧洲经济区与英国为 16 岁以下）用户的个人信息。如你认为儿童向我们提供了信息，请联系我们删除。</p>
+
+  <h2 id="zh-security">9. 安全措施</h2>
+  <p>VaultCell 在设备上使用 PBKDF2-HMAC-SHA256、600,000 次迭代和 32 字节随机盐值派生密钥材料，再用 HKDF-SHA512 派生子密钥。由主密码派生的密钥保护数据密钥。字段加密范围和同步信息见第 2.1 和 2.2 节。</p>
+  <p>快速解锁和自动填充使用设备钥匙串内受系统身份验证保护的数据密钥副本，该副本仅限本机。iOS 可接受生物识别或设备密码。副本不可用时，请输入主密码解锁 VaultCell。我们无法找回主密码，请分开妥善保管加密备份和备份密码。</p>
+
+  <h2 id="zh-breach">10. 数据泄露</h2>
+  <p>若发生影响你个人信息的安全事件，我们将在 GDPR 要求的 72 小时内通知相关监管机构；若泄露可能对你的权利造成高风险，或当地法律（包括《个人信息保护法》、新西兰《2020 年隐私法》、澳大利亚强制数据泄露通报制度）要求通知，我们将通知你。</p>
+
+  <h2 id="zh-changes">11. 政策更新</h2>
+  <p>本政策更新时，我们将在此网址发布新版本并更新版本号与生效日期。若变更对你的数据处理方式有重大影响，我们还会在应用内告知你。</p>
+
+  <h2 id="zh-contact">12. 联系我们与投诉渠道</h2>
+  <p>所有地区的用户均可通过 <a href="mailto:support@vaultcell.app">support@vaultcell.app</a> 获取支持、咨询隐私问题或提交请求。也可直接阅读<a href="index.html#faq">常见问题</a>，无需发送邮件。</p>
+
+  <p>我们力争在 30 日内答复。如你对处理结果不满意，可向当地数据保护机构或消费者保护机构投诉。</p>
+</article>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img class="logo-mark" src="assets/logo.png" alt="VaultCell icon" width="34" height="34" />
+          VaultCell
+        </a>
+        <p>A local-first password manager for iPhone and iPad.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#showcase">Screenshots</a>
+        <a href="index.html#download">Download</a>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:support@vaultcell.app">support@vaultcell.app</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WANG GANG · VaultCell. All rights reserved.</span>
+      <div class="soc">
+        <a href="mailto:support@vaultcell.app" aria-label="Email"><i class="ph-fill ph-envelope-simple"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var body = document.body,
+        btns = document.querySelectorAll('.langs button');
+    function set(lang){
+      body.setAttribute('data-lang', lang);
+      btns.forEach(function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === lang));
+      });
+      try { localStorage.setItem('vc-lang', lang); } catch(e){}
+      window.scrollTo(0, 0);
+    }
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){ set(b.getAttribute('data-set')); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('vc-lang'); } catch(e){}
+    if (saved === 'en' || saved === 'zh') { set(saved); return; }
+    var sys = (navigator.language || 'en').toLowerCase();
+    set(sys.indexOf('zh') === 0 ? 'zh' : 'en');
+  })();
+</script>
+</body>
+</html>

@@ -6,67 +6,11 @@
 <title>Terms of Use · VaultCell</title>
 <meta name="description" content="Terms of Use for VaultCell, supplementing the Apple Licensed Application End User License Agreement." />
 <meta name="robots" content="index,follow" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/icons.css" />
 <link rel="icon" type="image/png" href="assets/logo.png" />
-<!--
-  ============================================================
-  VaultCell Terms of Use  ·  Version 2026-12-19
-  ------------------------------------------------------------
-  CHANGE 2026-12-19: removed the passkey-storage claim (passkeys are
-  explicitly disabled in the shipped build — ProvidesPasskeys=false)
-  and replaced the invented "recovery key shown when you create your
-  vault" with the actual recovery path: an encrypted backup file plus
-  its password. Aligned with privacy.html section 9 and the website
-  FAQ. Previous text archived at legal/archive/2026-11-19.terms.html.
 
-  These terms SUPPLEMENT the standard Apple Licensed Application
-  End User License Agreement (EULA), which applies automatically
-  to every app distributed through the App Store. Where these
-  terms conflict with the Apple EULA, the Apple EULA prevails to
-  the extent of the conflict.
-
-  PRODUCT MODEL: free, closed source. Section 5 is deliberately
-  NEUTRAL — it states the present fact (free, no subscription, no
-  IAP) and makes NO commitment about future pricing. Do not add
-  promises like "already-free features stay free" back into it:
-  the point is to avoid any expression of commercial intent, so
-  that a non-trader declaration under the EU DSA remains honest.
-  Sections 3, 10 and 12 are neutral for the same reason (no paid
-  subscriptions to refund, no purchase amount in the liability
-  cap, nothing to apply retroactively).
-
-  ALL PLACEHOLDERS RESOLVED 2026-11-19:
-    1. No city and no postal address are published (developer named as
-       WANG GANG only), per the zero-data / non-trader posture.
-    2. No exclusive jurisdiction city: jurisdiction follows applicable
-       law, with the mandatory consumer carve-outs in section 13 intact.
-    3. Canonical domain: vaultcell.app.
-
-  CHANGE 2026-11-19 (2): the app will be distributed in the EEA and
-  the UK. The consumer-protection carve-outs in sections 10 and 13
-  are MANDATORY in those jurisdictions (Rome I Art. 6 and its UK
-  equivalent) — do not soften or remove them. No additional EU/UK
-  clauses are required: the EU 14-day withdrawal right applies only
-  to paid distance contracts, and the EU ODR platform was shut down
-  in July 2025, so do not add a link to it.
-
-  DECISION 2026-11-19 (FINAL): EEA/UK users get FAQ-only support and
-  no email channel, so no personal data of theirs reaches us — see
-  privacy.html section 1. GDPR Art. 27 representatives are therefore
-  NOT appointed and a non-trader DSA declaration is defensible,
-  which is why section 5 and the other commercial wording were
-  neutralised. Re-assess BOTH if you ever add email support, an
-  account, analytics, donations, or any paid feature for those users.
-
-  CHANGE 2026-11-19: email contact consolidated to
-  support@vaultcell.app for users OUTSIDE the EEA/UK; EEA/UK users
-  use the FAQ. Open-source licence sections removed.
-  ============================================================
--->
 <style>
+  @font-face{font-family:'Outfit';src:url('assets/fonts/outfit-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
   :root{
     --bg:#f6f9fe; --surface:#ffffff; --surface-2:#f1f6ff;
     --border:#e3eaf4; --text:#0d1b2e; --muted:#56657c;
@@ -211,9 +155,9 @@
   <div class="doc-head">
     <h1>Terms of Use</h1>
     <div class="meta">
-      <span class="tag hl">Version 2026-12-19</span>
-      <span class="tag">Effective December 19, 2026</span>
-      <span class="tag">VaultCell for iOS, iPadOS, macOS</span>
+      <span class="tag hl">Version 2026-12-28</span>
+      <span class="tag">Effective December 28, 2026</span>
+      <span class="tag">VaultCell for iOS and iPadOS</span>
     </div>
   </div>
 
@@ -224,7 +168,7 @@
       <li><a href="#eligible">Eligibility</a></li>
       <li><a href="#service">The service</a></li>
       <li><a href="#master">Master password and recovery</a></li>
-      <li><a href="#billing">Subscriptions and billing</a></li>
+      <li><a href="#billing">Fees</a></li>
       <li><a href="#use">Acceptable use</a></li>
       <li><a href="#ip">Intellectual property</a></li>
       <li><a href="#third">Third-party services</a></li>
@@ -246,20 +190,20 @@
   <p>You must be at least 13 years old to use VaultCell, or at least 16 if you are in the EEA or the United Kingdom, or the minimum age required by law in your country if it is higher. VaultCell is not directed to children and we do not knowingly provide the service to them.</p>
 
   <h2 id="service">3. The service</h2>
-  <p>VaultCell is a password and secret manager. It stores your passwords, cards, and notes in an encrypted vault on your device, and — if you enable it — synchronises that vault across your devices using Apple's CloudKit. There is no user account and no registration; the vault belongs to your device and to your own iCloud account. Passkeys are not supported in this version.</p>
+  <p>VaultCell stores logins, PINs, bank cards and secure notes on iPhone and iPad. The app encrypts sensitive fields locally. Some metadata, including site addresses and usernames, is stored without separate field encryption. Optional iCloud sync is off by default. It syncs these four types of entries, note images and changes to Trash through your private CloudKit database. You do not need a VaultCell account. This release does not support passkeys. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
   <p>We may add, change, or remove features over time. VaultCell is provided free of charge, so there are no paid subscriptions to refund.</p>
 
   <h2 id="master">4. Master password and recovery — read this</h2>
   <div class="alert">
-    <p><b>We cannot recover your vault.</b> VaultCell uses a zero-knowledge architecture. Your master password is never transmitted to us and never stored by us. It exists only in your memory and, while the vault is unlocked, in your device's memory. We hold no copy, no hash we can reverse, and no back door.</p>
+  <p><b>We cannot reset your master password or unlock your vault.</b> The app uses the master password on your device. Quick unlock and AutoFill may use system authentication, including biometrics or your device passcode. An update or a change of device may require your master password again.</p>
   </div>
-  <p>This is what makes the app worth using, and it has one unavoidable consequence: <strong>if you lose your master password and your encrypted backup file, your data is gone permanently.</strong> There is no support process, no identity check, and no override that can get it back. Do not contact us expecting one.</p>
+  <p>If you lose access, you may be able to restore an encrypted backup using its own password. iCloud sync cannot reset the master password. Without a way to unlock the vault or a usable backup, you may permanently lose access to your data.</p>
   <p>It is your responsibility to:</p>
   <ul>
     <li>choose a strong master password and remember it;</li>
-    <li>keep your encrypted backup file and its password in a safe, offline place — this is the only way back in if you forget your master password;</li>
-    <li>keep your devices and Apple ID secure, since anyone with access to them and to your master password can open your vault;</li>
-    <li>maintain your own backups if your data matters to you.</li>
+  <li>keep your encrypted .vgbackup file and its password separately in secure locations,</li>
+  <li>protect your device passcode, enrolled biometrics and Apple Account,</li>
+  <li>protect CSV and JSON exports, which are unencrypted, and check the destination before sharing credentials.</li>
   </ul>
   <p>We are not responsible for any loss of data arising from a lost, forgotten, or compromised master password, or from a lost encrypted backup file.</p>
 
@@ -296,7 +240,7 @@
   <p>Nothing in these terms limits any liability that cannot be limited under applicable law, including liability for death or personal injury caused by negligence, for fraud, or for breach of your statutory consumer rights. If you are a consumer in the EEA, the United Kingdom, Australia, or New Zealand, you retain the protections of the mandatory consumer law of your country of residence.</p>
 
   <h2 id="termination">11. Termination and availability</h2>
-  <p>You may stop using VaultCell at any time by deleting the app. If you want the encrypted copy removed from iCloud as well, remove it through your iCloud settings — deleting the app alone does not remove iCloud data.</p>
+  <p>You may stop using VaultCell at any time. Uninstalling the app does not remove iCloud records, exported files or backups, and Keychain items may remain. To remove the cloud copy, choose Tools → Data Center → Clear iCloud Data before clearing the vault or uninstalling the app. Local copies remain on your devices and may be uploaded again if they sync.</p>
   <p>We may discontinue the app or any part of it. If we do, we will give reasonable advance notice where practicable so that you can export your data.</p>
 
   <h2 id="changes">12. Changes to these terms</h2>
@@ -311,7 +255,7 @@
   <p>We would rather sort things out directly. Before starting any formal proceeding, please contact us and give us 30 days to resolve the matter.</p>
 
   <h2 id="contact">14. Contact</h2>
-  <p>Questions about these terms: <a href="mailto:support@vaultcell.app"><strong>support@vaultcell.app</strong></a> (outside the EEA/UK). EEA/UK users: see the FAQ in the app and on our website for support and for answers about these terms.</p>
+  <p>For questions about these terms or for help in any region, email <a href="mailto:support@vaultcell.app">support@vaultcell.app</a> or visit the <a href="index.html#faq">FAQ</a>. Please keep passwords, codes, backups and exports out of support messages.</p>
   <p>Developer: WANG GANG</p>
 </article>
 
@@ -320,9 +264,9 @@
   <div class="doc-head">
     <h1>使用条款</h1>
     <div class="meta">
-      <span class="tag hl">版本 2026-12-19</span>
-      <span class="tag">生效日期：2026 年 12 月 19 日</span>
-      <span class="tag">适用于 iOS、iPadOS、macOS 版 VaultCell</span>
+      <span class="tag hl">版本 2026-12-28</span>
+      <span class="tag">生效日期：2026 年 12 月 28 日</span>
+      <span class="tag">适用于 iOS、iPadOS 版 VaultCell</span>
     </div>
   </div>
 
@@ -355,20 +299,20 @@
   <p>使用 VaultCell 需年满 13 周岁；若你位于欧洲经济区或英国，需年满 16 周岁；若你所在国家或地区法定最低年龄更高，则以该年龄为准。VaultCell 不面向儿童，我们不会在知情情况下向其提供服务。</p>
 
   <h2 id="zh-service">3. 服务内容</h2>
-  <p>VaultCell 是一款密码与机密信息管理器。它将你的密码、卡片和笔记以加密形式存于设备本地的保险库中；若你开启同步，则通过 Apple 的 CloudKit 在你的多台设备间同步。本服务不设用户账号、无需注册，保险库归属于你的设备与你本人的 iCloud 账户。当前版本不支持通行密钥。</p>
+  <p>VaultCell 在 iPhone 和 iPad 上保存登录信息、PIN 码、银行卡和安全笔记，并在设备上加密敏感字段。网站地址、用户名等部分元数据没有单独加密。iCloud 同步可选，默认关闭。开启后，以上四类条目、笔记图片和废纸篓的变动会通过你的 CloudKit 私有数据库同步。使用本应用无需注册 VaultCell 账号。本版本不支持通行密钥。详情见<a href="privacy.html">隐私政策</a>。</p>
   <p>我们会随时间增加、调整或移除功能。VaultCell 免费提供，因此不存在需要退款的付费订阅。</p>
 
   <h2 id="zh-master">4. 主密码与恢复——请务必阅读</h2>
   <div class="alert">
-    <p><b>我们无法帮你恢复保险库。</b>VaultCell 采用零知识架构。你的主密码不会被传输给我们，也不会被我们存储。它只存在于你的记忆中，以及保险库解锁期间设备的内存中。我们不持有任何副本、任何可逆的哈希，也不存在任何后门。</p>
+  <p><b>我们无法重置你的主密码或解锁你的密码库。</b>应用在设备上使用主密码。快速解锁和自动填充可能使用生物识别或设备密码等系统身份验证。升级应用或更换设备后可能需要重新输入主密码。</p>
   </div>
-  <p>这正是本应用值得使用的原因，也带来一个无法回避的后果：<strong>如果你同时丢失了主密码和加密备份文件，你的数据将永久消失。</strong>没有任何客服流程、身份验证或人工通道可以找回。请不要抱有期待地联系我们。</p>
+  <p>如果无法解锁，你可以尝试使用独立的备份密码恢复加密备份。iCloud 同步无法重置主密码。如果既无法解锁密码库，又没有可用备份，你可能永久失去对数据的访问。</p>
   <p>以下事项由你自行负责：</p>
   <ul>
     <li>设置足够强的主密码并牢记；</li>
-    <li>妥善保管加密备份文件及其密码，并存放在安全的离线位置——忘记主密码时，这是唯一的恢复途径；</li>
-    <li>保管好你的设备与 Apple ID——任何同时掌握这两者以及你主密码的人都能打开你的保险库；</li>
-    <li>若数据对你重要，请自行做好备份。</li>
+  <li>将加密的 .vgbackup 文件和备份密码分开妥善保管。</li>
+  <li>保护设备密码、已登记的生物识别信息和 Apple 账户。</li>
+  <li>妥善保管明文 CSV 和 JSON 导出文件，分享凭据前核实接收方。</li>
   </ul>
   <p>对于因主密码遗失、遗忘或被泄露，或因加密备份文件丢失导致的任何数据损失，我们不承担责任。</p>
 
@@ -405,7 +349,7 @@
   <p>本条款不限制任何适用法律下不可限制的责任，包括因过失导致的死亡或人身伤害的责任、欺诈责任，以及违反你法定消费者权益的责任。若你是欧洲经济区、英国、澳大利亚或新西兰的消费者，你仍享有居住国强制性消费者法律赋予的保护。</p>
 
   <h2 id="zh-termination">11. 终止与服务可用性</h2>
-  <p>你可随时删除应用以停止使用 VaultCell。若你希望同时删除 iCloud 中的加密副本，请通过 iCloud 设置移除——仅删除应用不会清除 iCloud 数据。</p>
+  <p>你可以随时停止使用 VaultCell。卸载应用不会清除 iCloud 记录、导出文件或备份，钥匙串项目也可能保留。如需清除云端副本，请在清除本机密码库或卸载前选择“工具 → 数据中心 → 清除 iCloud 数据”。各设备的本地副本会保留，再次同步时可能重新上传。</p>
   <p>我们可能停止提供本应用或其部分功能。若如此，我们将在可行范围内提前合理通知，以便你导出数据。</p>
 
   <h2 id="zh-changes">12. 条款更新</h2>
@@ -420,7 +364,7 @@
   <p>我们更希望直接解决问题。在启动任何正式程序之前，请先联系我们并给予 30 日的处理期。</p>
 
   <h2 id="zh-contact">14. 联系我们</h2>
-  <p>关于本条款的疑问：<a href="mailto:support@vaultcell.app"><strong>support@vaultcell.app</strong></a>（欧洲经济区与英国以外）。欧洲经济区与英国用户：支持及本条款相关问题的解答，请见应用内及网站上的常见问题（FAQ）。</p>
+  <p>所有地区的用户均可通过 <a href="mailto:support@vaultcell.app">support@vaultcell.app</a> 咨询条款或寻求帮助，也可以阅读<a href="index.html#faq">常见问题</a>。请勿在邮件中发送密码、验证码、备份或导出文件。</p>
   <p>开发者：WANG GANG</p>
 </article>
 
@@ -434,7 +378,7 @@
           <img class="logo-mark" src="assets/logo.png" alt="VaultCell icon" width="34" height="34" />
           VaultCell
         </a>
-        <p>A private vault with portable entries and icons that do not leak your site list.</p>
+        <p>A local-first password manager for iPhone and iPad.</p>
       </div>
       <div class="foot-col">
         <h4>Product</h4>
